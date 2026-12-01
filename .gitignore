@@ -1,0 +1,9 @@
+﻿.env
+.env.*
+*.tar.gz
+*.sql
+*.log
+staging/
+vendor/
+.DS_Store
+Thumbs.db

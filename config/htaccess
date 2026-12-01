@@ -1,0 +1,19 @@
+﻿# Redirect direct /wp-content/uploads/* requests to Google Cloud Storage
+# Prevents Cloud Run 32MB HTTP/1 response limit on 100-505MB portfolio MP4 videos
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^wp-content/uploads/(.*)$ https://storage.googleapis.com/YOUR_MEDIA_BUCKET/$1 [R=302,L]
+</IfModule>
+
+# BEGIN WordPress
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+# END WordPress
+
